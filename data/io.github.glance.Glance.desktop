@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Glance Settings
+Comment=Opacity, position, size and shortcut for the Glance launcher
+Exec=@BIN@/glance --settings
+Icon=preferences-system
+Terminal=false
+Categories=Utility;
+Keywords=launcher;spotlight;search;glance;settings;preferences;
+StartupNotify=false
+NoDisplay=false

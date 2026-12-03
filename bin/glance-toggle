@@ -1,0 +1,10 @@
+#!/bin/sh
+# Bound to Ctrl+Space. Talks to the resident instance over D-Bus (~5 ms instead of starting Python),
+# forwarding the xdg-activation token so GNOME/Wayland lets the window take focus.
+token="${XDG_ACTIVATION_TOKEN:-$DESKTOP_STARTUP_ID}"
+pd="@a{sv} {}"
+[ -n "$token" ] && pd="{'activation-token': <'$token'>, 'desktop-startup-id': <'$token'>}"
+gdbus call --session --dest io.github.glance.Glance --object-path /io/github/glance/Glance \
+  --method org.gtk.Actions.Activate toggle "[]" "$pd" >/dev/null 2>&1 && exit 0
+# Not running (and no D-Bus activation available): start it visible.
+exec "$(dirname "$(readlink -f "$0")")/glance"

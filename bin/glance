@@ -1,0 +1,6 @@
+#!/bin/sh
+# Launch (or talk to) the Glance launcher.
+GLANCE_HOME="${GLANCE_HOME:-$(dirname "$(readlink -f "$0")")/..}"
+# The software renderer is plenty for one small panel and uses ~60% less memory than GL.
+export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+PYTHONPATH="$GLANCE_HOME${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m glance "$@"
